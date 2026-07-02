@@ -1,110 +1,87 @@
 <?php
 
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\TourPublicController;
+use App\Http\Controllers\DestinationPublicController;
+use App\Http\Controllers\PackagePublicController;
+use App\Http\Controllers\HotelPublicController;
+use App\Http\Controllers\FlightPublicController;
+use App\Http\Controllers\ActivityPublicController;
+use App\Http\Controllers\BlogPublicController;
+use App\Http\Controllers\GalleryPublicController;
+use App\Http\Controllers\TestimonialPublicController;
+use App\Http\Controllers\BookingPublicController;
+use App\Http\Controllers\ContactPublicController;
+use App\Http\Controllers\SearchPublicController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 // Home
-Route::get('/', function () {
-    return view('home');
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Public Pages
-Route::view('/about', 'about')->name('about');
-Route::view('/contact', 'contact')->name('contact');
-Route::view('/faq', 'faq')->name('faq');
-Route::view('/search', 'search')->name('search');
-Route::view('/privacy', 'public/privacy')->name('privacy');
-Route::view('/terms', 'public/terms')->name('terms');
+Route::get('/about', [HomeController::class, 'about'])->name('about');
+Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
+Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
+Route::get('/privacy', [HomeController::class, 'privacy'])->name('privacy');
+Route::get('/terms', [HomeController::class, 'terms'])->name('terms');
+
+// Search
+Route::get('/search', [SearchPublicController::class, 'index'])->name('search');
 
 // Tours
-Route::get('/tours', function () {
-    return view('public.tours.index');
-})->name('tours.index');
-
-Route::get('/tours/{slug}', function () {
-    return view('public.tours.show');
-})->name('tours.show');
+Route::get('/tours', [TourPublicController::class, 'index'])->name('tours.index');
+Route::get('/tours/{slug}', [TourPublicController::class, 'show'])->name('tours.show');
 
 // Destinations
-Route::get('/destinations', function () {
-    return view('public.destinations.index');
-})->name('destinations.index');
-
-Route::get('/destinations/{slug}', function () {
-    return view('public.destinations.show');
-})->name('destinations.show');
+Route::get('/destinations', [DestinationPublicController::class, 'index'])->name('destinations.index');
+Route::get('/destinations/{slug}', [DestinationPublicController::class, 'show'])->name('destinations.show');
 
 // Packages
-Route::get('/packages', function () {
-    return view('public.packages.index');
-})->name('packages.index');
-
-Route::get('/packages/{slug}', function () {
-    return view('public.packages.show');
-})->name('packages.show');
+Route::get('/packages', [PackagePublicController::class, 'index'])->name('packages.index');
+Route::get('/packages/{slug}', [PackagePublicController::class, 'show'])->name('packages.show');
 
 // Hotels
-Route::view('/hotels', 'public/hotels')->name('hotels');
-
-Route::get('/hotels/{slug}', function () {
-    return view('public.hotels.show');
-})->name('hotels.show');
+Route::get('/hotels', [HotelPublicController::class, 'index'])->name('hotels');
+Route::get('/hotels/{slug}', [HotelPublicController::class, 'show'])->name('hotels.show');
 
 // Flights
-Route::view('/flights', 'public/flights')->name('flights');
-
-Route::get('/flights/results', function () {
-    return view('public.flights.results');
-})->name('flights.results');
+Route::get('/flights', [FlightPublicController::class, 'index'])->name('flights');
+Route::get('/flights/results', [FlightPublicController::class, 'results'])->name('flights.results');
 
 // Activities
-Route::view('/activities', 'public/activities')->name('activities');
+Route::get('/activities', [ActivityPublicController::class, 'index'])->name('activities');
 
 // Visa
-Route::view('/visa', 'public/visa')->name('visa');
+Route::view('/visa', 'public.visa')->name('visa');
 
 // Gallery
-Route::get('/gallery', function () {
-    return view('public.gallery.index');
-})->name('gallery');
+Route::get('/gallery', [GalleryPublicController::class, 'index'])->name('gallery');
 
 // Testimonials
-Route::view('/testimonials', 'public/testimonials')->name('testimonials');
+Route::get('/testimonials', [TestimonialPublicController::class, 'index'])->name('testimonials');
 
 // Blog
-Route::get('/blog', function () {
-    return view('public.blog.index');
-})->name('blog.index');
-
-Route::get('/blog/{slug}', function () {
-    return view('public.blog.show');
-})->name('blog.show');
+Route::get('/blog', [BlogPublicController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogPublicController::class, 'show'])->name('blog.show');
 
 // Booking
-Route::get('/booking', function () {
-    return view('public.booking.index');
-})->name('booking.index');
+Route::get('/booking', [BookingPublicController::class, 'index'])->name('booking.index');
+Route::get('/booking/checkout', [BookingPublicController::class, 'checkout'])->name('booking.checkout');
+Route::post('/booking', [BookingPublicController::class, 'store'])->name('booking.store');
+Route::get('/booking/confirmation/{bookingNumber}', [BookingPublicController::class, 'confirmation'])->name('booking.confirmation');
 
-Route::get('/booking/checkout', function () {
-    return view('public.booking.checkout');
-})->name('booking.checkout');
-
-// Auth Pages (Public)
-Route::get('/login', function () {
-    return view('public.auth.login');
-})->name('login');
-
-Route::get('/register', function () {
-    return view('public.auth.register');
-})->name('register');
-
-Route::get('/forgot-password', function () {
-    return view('public.auth.forgot-password');
-})->name('password.request');
+// Contact & Newsletter
+Route::post('/contact', [ContactPublicController::class, 'store'])->name('contact.store');
+Route::post('/subscribe', [ContactPublicController::class, 'subscribe'])->name('subscribe');
+Route::post('/visa-inquiry', [ContactPublicController::class, 'visaInquiry'])->name('visa.inquiry');
 
 // Dashboard (Protected)
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    if (auth()->user()->isAdmin) {
+        return redirect()->route('admin.dashboard');
+    }
+    return redirect()->route('home');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {

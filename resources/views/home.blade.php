@@ -512,50 +512,6 @@
         </div>
     </section>
 
-    {{-- Newsletter Banner --}}
-    <section class="section-padding bg-gray-50 pt-0">
-        <div class="container-custom">
-            <div class="bg-primary rounded-[2rem] relative overflow-hidden flex flex-col md:flex-row items-center justify-between px-8 py-12 md:px-16 md:py-16 shadow-2xl">
-
-                {{-- Abstract BG elements --}}
-                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-white/5 blur-3xl pointer-events-none"></div>
-                <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-secondary/10 blur-3xl pointer-events-none"></div>
-
-                {{-- Content --}}
-                <div class="relative z-10 w-full md:w-1/2 lg:w-3/5 mb-8 md:mb-0">
-                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight tracking-tight">
-                        Get Exclusive Travel Deals<br>Straight to Your Inbox
-                    </h2>
-                    <p class="text-white/90 text-sm md:text-base lg:text-lg mb-8 max-w-md">
-                        Subscribe to our newsletter and never miss a great deal!
-                    </p>
-                    <form class="flex items-center bg-white rounded-full p-1.5 md:p-2 max-w-xl shadow-xl">
-                        <input type="email" placeholder="Enter your email address" class="flex-1 bg-transparent border-none text-dark px-4 md:px-6 py-2 md:py-3 outline-none focus:ring-0 text-sm md:text-base placeholder-gray-400" required>
-                        <button type="submit" class="bg-secondary hover:bg-secondary-600 text-dark font-bold py-3 md:py-4 px-8 md:px-10 rounded-full transition-colors whitespace-nowrap shadow-sm text-sm md:text-base">
-                            Subscribe
-                        </button>
-                    </form>
-                </div>
-
-                {{-- Decorative Plane SVG --}}
-                <div class="hidden lg:block absolute top-[20%] right-[38%] z-20 pointer-events-none">
-                    <svg width="250" height="90" viewBox="0 0 250 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M0 75 C 40 75, 50 20, 80 20 C 110 20, 110 80, 150 80 C 190 80, 200 40, 240 25" stroke="white" stroke-opacity="0.7" stroke-width="2.5" stroke-dasharray="6 8" stroke-linecap="round"/>
-                        <g transform="translate(240, 20) rotate(15)">
-                            <path d="M21.9 14.1L27.6 12L24.6 26.2C24.3 27.7 22.8 28.5 21.4 28.2L18.7 27.4C17.3 27.1 16.7 25.6 17.1 24.3L18.3 18L0.9 13C-0.4 12.6 -0.1 10.6 1.3 10.5L15.4 9L18.6 1.8C19.2 0.4 20.8 -0.3 22.2 0.1C23.7 0.6 24.3 2.2 23.8 3.7L21.9 14.1Z" fill="white"/>
-                        </g>
-                    </svg>
-                </div>
-
-                {{-- Decoration / Image --}}
-                <div class="relative z-10 w-full md:w-1/2 lg:w-2/5 flex justify-end">
-                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80" alt="Travel Newsletter" class="w-full max-w-[360px] rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.4)] object-cover h-[280px] transform hover:scale-105 transition-transform duration-500">
-                </div>
-
-            </div>
-        </div>
-    </section>
-
     {{-- Best Travel Packages --}}
     <section class="section-padding">
         <div class="container-custom">
@@ -752,6 +708,9 @@
         description="Let's Make Your Dream Trip Happen Today!"
         buttonText="Book Your Trip Now"
         buttonHref="{{ route('booking.index') }}"
+        backgroundClass="bg-gradient-to-r from-[#14b9a8] via-[#0fa7b4] to-[#0b5f79]"
+        image="https://images.unsplash.com/photo-1606768666853-403c90a981ad?q=80&w=1600&auto=format&fit=crop"
+        imageClass="w-full h-[250px] md:h-full max-w-[470px] object-cover object-[58%_50%] shadow-[0_24px_60px_rgba(11,31,61,0.30)] rounded-[1.5rem]"
     />
 
     {{-- Blog Section --}}

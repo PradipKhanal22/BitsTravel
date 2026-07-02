@@ -1,8 +1,17 @@
-@props(['title', 'description', 'buttonText' => 'Book Now', 'buttonHref' => '#', 'image' => null])
+@props([
+    'title',
+    'description',
+    'buttonText' => 'Book Now',
+    'buttonHref' => '#',
+    'image' => null,
+    'backgroundClass' => 'bg-[#13b5a1]',
+    'imageClass' => 'w-full h-[250px] md:h-full max-w-[400px] object-cover shadow-xl rounded-2xl',
+])
 
 <section class="section-padding bg-gray-50 pb-32">
     <div class="container-custom">
-        <div class="bg-[#13b5a1] rounded-3xl relative flex flex-col md:flex-row items-center justify-between px-8 py-12 md:px-12 md:py-16 shadow-xl overflow-visible">
+        <div class="{{ $backgroundClass }} rounded-3xl relative flex flex-col md:flex-row items-center justify-between px-8 py-12 md:px-12 md:py-16 shadow-xl overflow-hidden">
+            <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_18%_24%,rgba(255,255,255,0.18),transparent_28%),radial-gradient(circle_at_84%_18%,rgba(255,255,255,0.14),transparent_24%),linear-gradient(90deg,rgba(255,255,255,0.04),transparent_38%)]"></div>
             
             {{-- Content --}}
             <div class="relative z-10 w-full md:w-1/2 lg:w-3/5 text-center md:text-left">
@@ -25,7 +34,7 @@
             {{-- Image --}}
             <div class="relative z-10 w-full md:w-1/2 lg:w-2/5 flex justify-end md:absolute md:right-8 md:top-8 md:bottom-8 mt-12 md:mt-0 pointer-events-none">
                 @if($image)
-                    <img src="{{ $image }}" alt="CTA" class="w-full h-full object-cover shadow-xl rounded-2xl" loading="lazy">
+                    <img src="{{ $image }}" alt="CTA" class="{{ $imageClass }}" loading="lazy">
                 @else
                     {{-- Default Image --}}
                     <img src="https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=800&q=80" alt="Traveler at airport" class="w-full h-[250px] md:h-full max-w-[400px] object-cover shadow-xl rounded-2xl" loading="lazy">

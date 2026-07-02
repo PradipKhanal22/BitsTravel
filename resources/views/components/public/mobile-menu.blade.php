@@ -73,12 +73,34 @@
             {{-- Footer --}}
             <div class="p-6 border-t border-gray-100">
                 @auth
-                    <a href="{{ route('dashboard') }}" class="w-full btn-primary mb-3">Dashboard</a>
+                    <div class="flex items-center gap-3 mb-4 pb-4 border-b border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
+                            <span class="text-primary-700 font-semibold">{{ substr(auth()->user()->name, 0, 1) }}</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-dark">Hi, {{ auth()->user()->name }}</p>
+                            <p class="text-xs text-dark-400">{{ auth()->user()->email }}</p>
+                        </div>
+                    </div>
+                    @if(auth()->user()->isAdmin)
+                        <a href="{{ route('admin.dashboard') }}" class="w-full btn-outline mb-3 text-sm">
+                            <i class="fas fa-tachometer-alt mr-2"></i> Admin Panel
+                        </a>
+                    @endif
+                    <a href="{{ route('profile.edit') }}" class="w-full btn-outline mb-3 text-sm">
+                        <i class="fas fa-user mr-2"></i> My Profile
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="w-full bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-4 rounded-xl transition text-sm">
+                            <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                        </button>
+                    </form>
                 @else
                     <a href="{{ route('login') }}" class="w-full btn-outline mb-3">Login</a>
                     <a href="{{ route('register') }}" class="w-full btn-primary mb-3">Register</a>
                 @endauth
-                <a href="{{ route('booking.index') }}" class="w-full btn-secondary">Book Now</a>
+                <a href="{{ route('booking.index') }}" class="w-full btn-secondary mt-3">Book Now</a>
             </div>
         </div>
     </div>
