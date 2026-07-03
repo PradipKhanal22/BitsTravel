@@ -43,6 +43,12 @@ class BlogController extends Controller
         $data = $request->validated();
         $data['author_id'] = auth()->id();
 
+        if (!empty($data['tags'])) {
+            $data['tags'] = array_map('trim', explode(',', $data['tags']));
+        } else {
+            $data['tags'] = [];
+        }
+
         if ($request->hasFile('featured_image')) {
             $data['featured_image'] = $this->upload->uploadCompressed($request->file('featured_image'), 'blogs');
         }
@@ -69,6 +75,12 @@ class BlogController extends Controller
     public function update(StoreBlogRequest $request, Blog $blog)
     {
         $data = $request->validated();
+
+        if (!empty($data['tags'])) {
+            $data['tags'] = array_map('trim', explode(',', $data['tags']));
+        } else {
+            $data['tags'] = [];
+        }
 
         if ($request->hasFile('featured_image')) {
             $data['featured_image'] = $blog->featured_image

@@ -1,4 +1,15 @@
-@props(['avatar', 'name', 'location', 'rating' => 5, 'text'])
+@props(['avatar' => '', 'name', 'location', 'rating' => 5, 'text'])
+
+@php
+    $initials = '';
+    if (!empty($name)) {
+        $parts = explode(' ', trim($name));
+        $initials = strtoupper(mb_substr($parts[0], 0, 1));
+        if (count($parts) > 1) {
+            $initials .= strtoupper(mb_substr(end($parts), 0, 1));
+        }
+    }
+@endphp
 
 <div class="bg-white rounded-2xl p-6 shadow-soft border border-gray-100">
     {{-- Quote Icon --}}
@@ -24,12 +35,18 @@
 
     {{-- Author --}}
     <div class="flex items-center gap-4">
-        <img 
-            src="{{ $avatar }}" 
-            alt="{{ $name }}" 
-            class="w-12 h-12 rounded-full object-cover"
-            loading="lazy"
-        >
+        @if(!empty($avatar))
+            <img 
+                src="{{ $avatar }}" 
+                alt="{{ $name }}" 
+                class="w-12 h-12 rounded-full object-cover"
+                loading="lazy"
+            >
+        @else
+            <div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center">
+                <span class="text-secondary font-bold text-sm">{{ $initials }}</span>
+            </div>
+        @endif
         <div>
             <h4 class="font-semibold text-dark">{{ $name }}</h4>
             <p class="text-sm text-dark-400">{{ $location }}</p>

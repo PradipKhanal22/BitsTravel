@@ -34,16 +34,9 @@
                             placeholder="Enter your password" />
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
-
-        <!-- Remember Me -->
-        <div class="flex items-center gap-2">
-            <input id="remember_me" type="checkbox" class="text-primary focus:ring-primary rounded border-gray-300" name="remember" {{ old('remember') ? 'checked' : '' }}>
-            <label for="remember_me" class="text-sm text-dark-500">{{ __('Remember me') }}</label>
-        </div>
-
         <div>
             <button type="submit" class="w-full btn-primary py-3.5">
-                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-5 h-5 mr-2 scale-x-[-1]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
                 </svg>
                 {{ __('Sign In') }}

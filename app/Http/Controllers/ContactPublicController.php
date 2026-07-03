@@ -23,13 +23,18 @@ class ContactPublicController extends Controller
             'email' => 'required|email|max:255',
         ]);
 
-        Subscriber::firstOrCreate(
+        $subscriber = Subscriber::firstOrCreate(
             ['email' => $request->email],
             ['status' => true]
         );
 
+        if ($subscriber->wasRecentlyCreated) {
+            return redirect()->back()
+                ->with('success', 'You have been subscribed to our newsletter!');
+        }
+
         return redirect()->back()
-            ->with('success', 'You have been subscribed to our newsletter!');
+            ->with('error', 'This email is already subscribed to our newsletter.');
     }
 
     public function visaInquiry(Request $request)

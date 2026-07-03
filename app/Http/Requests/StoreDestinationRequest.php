@@ -11,6 +11,21 @@ class StoreDestinationRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('highlights') && is_string($this->input('highlights'))) {
+            $highlights = collect(preg_split('/\r\n|\r|\n/', $this->input('highlights')))
+                ->map(fn ($highlight) => trim($highlight))
+                ->filter()
+                ->values()
+                ->all();
+
+            $this->merge([
+                'highlights' => $highlights ?: null,
+            ]);
+        }
+    }
+
     public function rules(): array
     {
         return [
@@ -22,6 +37,7 @@ class StoreDestinationRequest extends FormRequest
             'short_description' => 'nullable|string|max:500',
             'description' => 'nullable|string',
             'highlights' => 'nullable|array',
+            'highlights.*' => 'nullable|string|max:255',
             'weather' => 'nullable|string|max:255',
             'best_time' => 'nullable|string|max:255',
             'map_embed' => 'nullable|string',

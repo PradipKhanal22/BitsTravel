@@ -15,9 +15,11 @@
                 Subscribe to our newsletter and never miss a great deal!
             </p>
             
-            <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+            <form action="{{ route('subscribe') }}" method="POST" class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                @csrf
                 <input 
                     type="email" 
+                    name="email"
                     placeholder="Enter your email address" 
                     class="flex-1 px-5 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/60 focus:outline-none focus:border-secondary transition-colors"
                     required

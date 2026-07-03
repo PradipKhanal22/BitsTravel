@@ -141,3 +141,68 @@
 [x-data] {
     visibility: visible;
 }
+
+/* Navbar dropdown animation */
+.navbar-dropdown-enter {
+    transition: all 0.2s ease-out;
+}
+
+.navbar-dropdown-enter-start {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+}
+
+.navbar-dropdown-enter-end {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+/* Airplane flight path animation */
+.airplane-path {
+    animation: flyAcross 20s linear infinite;
+}
+
+@keyframes flyAcross {
+    0% {
+        top: 60%;
+        left: -5%;
+        transform: rotate(-10deg);
+    }
+    25% {
+        top: 35%;
+        left: 25%;
+        transform: rotate(-5deg);
+    }
+    50% {
+        top: 45%;
+        left: 55%;
+        transform: rotate(0deg);
+    }
+    75% {
+        top: 25%;
+        left: 80%;
+        transform: rotate(-8deg);
+    }
+    100% {
+        top: 20%;
+        left: 105%;
+        transform: rotate(-12deg);
+    }
+}
+
+/* Fade in up animation */
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

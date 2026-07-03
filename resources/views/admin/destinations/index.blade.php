@@ -78,8 +78,8 @@
                         <tr class="hover:bg-gray-50">
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $destination->id }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">
-                                @if($destination->image)
-                                    <img src="{{ asset('storage/' . $destination->image) }}" alt="{{ $destination->name }}" class="w-12 h-8 rounded object-cover">
+                                @if($destination->image_url)
+                                    <img src="{{ $destination->image_url }}" alt="{{ $destination->name }}" class="w-12 h-8 rounded object-cover">
                                 @else
                                     <div class="w-12 h-8 rounded bg-gray-200 flex items-center justify-center">
                                         <i class="fas fa-image text-gray-400 text-xs"></i>

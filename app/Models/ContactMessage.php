@@ -11,6 +11,11 @@ class ContactMessage extends Model
         'type', 'status', 'admin_reply',
     ];
 
+    public function getIsReadAttribute(): bool
+    {
+        return $this->status !== 'new';
+    }
+
     public function scopeByType($query, $type)
     {
         return $query->where('type', $type);

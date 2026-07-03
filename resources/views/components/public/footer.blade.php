@@ -58,11 +58,14 @@
             <div>
                 <h4 class="text-lg font-semibold mb-6">Newsletter</h4>
                 <p class="text-gray-400 text-sm mb-4">Subscribe to get exclusive travel deals and updates.</p>
-                <form class="space-y-3">
+                <form action="{{ route('subscribe') }}" method="POST" class="space-y-3">
+                    @csrf
                     <input 
                         type="email" 
+                        name="email"
                         placeholder="Enter your email" 
                         class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/60 text-sm focus:outline-none focus:border-secondary transition-colors"
+                        required
                     >
                     <button type="submit" class="w-full btn-secondary text-sm">
                         Subscribe

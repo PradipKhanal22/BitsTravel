@@ -19,7 +19,7 @@ class StoreBlogRequest extends FormRequest
             'featured_image' => 'nullable|image|max:2048',
             'content' => 'required|string',
             'excerpt' => 'nullable|string|max:500',
-            'tags' => 'nullable|array',
+            'tags' => 'nullable|string',
             'published_at' => 'nullable|date',
             'featured' => 'boolean',
             'status' => 'boolean',

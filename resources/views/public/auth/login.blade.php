@@ -49,7 +49,7 @@
                     </div>
 
                     <button type="submit" class="w-full btn-primary py-3.5">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5 mr-2 scale-x-[-1]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
                         </svg>
                         Sign In
@@ -58,16 +58,16 @@
 
                 <div class="mt-6 pt-6 border-t border-gray-100 text-center">
                     <p class="text-sm text-dark-500">
-                        Don't have an account? 
+                        Don't have an account?
                         <a href="{{ route('register') }}" class="text-primary font-semibold hover:text-primary-600 transition-colors">Sign Up</a>
                     </p>
                 </div>
             </div>
 
             <p class="text-center text-xs text-dark-400 mt-6">
-                By signing in, you agree to our 
-                <a href="{{ route('terms') }}" class="text-primary hover:text-primary-600">Terms of Service</a> 
-                and 
+                By signing in, you agree to our
+                <a href="{{ route('terms') }}" class="text-primary hover:text-primary-600">Terms of Service</a>
+                and
                 <a href="{{ route('privacy') }}" class="text-primary hover:text-primary-600">Privacy Policy</a>
             </p>
         </div>

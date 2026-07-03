@@ -76,7 +76,9 @@ class Destination extends Model
 
     public function getImageUrlAttribute(): ?string
     {
-        return $this->image ? asset('storage/' . $this->image) : null;
+        $image = $this->image ?: ($this->gallery[0] ?? null);
+
+        return $image ? asset('storage/' . $image) : null;
     }
 
     public function getFormattedPriceAttribute()

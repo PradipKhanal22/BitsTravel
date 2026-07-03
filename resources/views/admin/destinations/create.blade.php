@@ -111,7 +111,7 @@
                     <label for="highlights" class="block text-sm font-medium text-gray-700 mb-1">Highlights</label>
                     <textarea name="highlights" id="highlights" rows="3"
                         class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 @error('highlights') border-red-500 @enderror"
-                        placeholder="One highlight per line...">{{ old('highlights') }}</textarea>
+                        placeholder="One highlight per line...">{{ is_array(old('highlights')) ? implode("\n", old('highlights')) : old('highlights') }}</textarea>
                     <p class="mt-1 text-xs text-gray-500">Enter one highlight per line. Will be stored as JSON array.</p>
                     @error('highlights')
                         <p class="mt-1 text-sm text-red-500">{{ $message }}</p>

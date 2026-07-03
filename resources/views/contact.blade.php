@@ -61,28 +61,29 @@
 
                 {{-- Contact Form --}}
                 <div class="lg:col-span-2">
-                    <form class="bg-white rounded-3xl p-8 shadow-soft space-y-6">
+                    <form action="{{ route('contact.store') }}" method="POST" class="bg-white rounded-3xl p-8 shadow-soft space-y-6">
+                        @csrf
                         <div class="grid md:grid-cols-2 gap-6">
                             <div>
                                 <label class="block text-sm font-medium text-dark mb-2">First Name</label>
-                                <input type="text" placeholder="John" class="input-field">
+                                <input type="text" name="name" value="{{ old('name') }}" placeholder="John" required class="input-field">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-dark mb-2">Last Name</label>
-                                <input type="text" placeholder="Doe" class="input-field">
+                                <label class="block text-sm font-medium text-dark mb-2">Phone</label>
+                                <input type="text" name="phone" value="{{ old('phone') }}" placeholder="+1 (555) 123-4567" class="input-field">
                             </div>
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-dark mb-2">Email</label>
-                            <input type="email" placeholder="john@example.com" class="input-field">
+                            <input type="email" name="email" value="{{ old('email') }}" placeholder="john@example.com" required class="input-field">
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-dark mb-2">Subject</label>
-                            <input type="text" placeholder="How can we help?" class="input-field">
+                            <input type="text" name="subject" value="{{ old('subject') }}" placeholder="How can we help?" required class="input-field">
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-dark mb-2">Message</label>
-                            <textarea rows="5" placeholder="Tell us more about your inquiry..." class="input-field resize-none"></textarea>
+                            <textarea name="message" rows="5" placeholder="Tell us more about your inquiry..." required class="input-field resize-none">{{ old('message') }}</textarea>
                         </div>
                         <button type="submit" class="btn-primary">
                             Send Message
