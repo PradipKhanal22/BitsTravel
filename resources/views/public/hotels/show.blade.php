@@ -1,15 +1,15 @@
-<x-public.layouts.main title="Hotel Details">
+<x-public.layouts.main title="{{ $hotel->name }}">
     <section class="relative pt-32 pb-20 bg-gradient-to-br from-primary to-primary-800">
         <div class="container-custom">
             <div class="max-w-2xl">
                 <span class="inline-block text-secondary font-semibold text-sm uppercase tracking-wider mb-4">Accommodation</span>
-                <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">The Ritz-Carlton Bali</h1>
-                <p class="text-white/80 text-lg">Luxury beachfront resort in Nusa Dua, Bali</p>
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">{{ $hotel->name }}</h1>
+                <p class="text-white/80 text-lg">{{ $hotel->description }}</p>
             </div>
         </div>
     </section>
 
-    <x-public.breadcrumb :items="[['label' => 'Hotels', 'href' => route('hotels')], ['label' => 'The Ritz-Carlton Bali']]" />
+    <x-public.breadcrumb :items="[['label' => 'Hotels', 'href' => route('hotels')], ['label' => $hotel->name]]" />
 
     <section class="section-padding">
         <div class="container-custom">
@@ -18,52 +18,59 @@
                 <div class="lg:col-span-2 space-y-8">
                     {{-- Gallery --}}
                     <div class="grid grid-cols-2 gap-4">
-                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80" alt="Hotel" class="col-span-2 rounded-2xl h-80 object-cover" loading="lazy">
-                        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&q=80" alt="Room" class="rounded-2xl h-48 object-cover" loading="lazy">
-                        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&q=80" alt="Pool" class="rounded-2xl h-48 object-cover" loading="lazy">
+                        @if($hotel->featured_image)
+                            <img src="{{ asset('storage/' . $hotel->featured_image) }}" alt="{{ $hotel->name }}" class="col-span-2 rounded-2xl h-80 object-cover" loading="lazy">
+                        @endif
+                        @if(!empty($hotel->gallery) && count($hotel->gallery) > 0)
+                            @foreach(array_slice($hotel->gallery, 0, 2) as $galleryImage)
+                                <img src="{{ asset('storage/' . $galleryImage) }}" alt="{{ $hotel->name }} Gallery" class="rounded-2xl h-48 object-cover" loading="lazy">
+                            @endforeach
+                        @endif
                     </div>
 
                     {{-- Description --}}
                     <div class="bg-white rounded-2xl p-8 shadow-soft">
                         <h2 class="text-2xl font-bold text-dark mb-4">About This Hotel</h2>
-                        <p class="text-dark-500 mb-4">Nestled on the pristine shores of Nusa Dua, The Ritz-Carlton Bali offers an unparalleled luxury experience. With stunning ocean views, world-class amenities, and exceptional service, this resort is the perfect escape for discerning travelers.</p>
-                        <p class="text-dark-500">The resort features spacious rooms and villas, each designed with Balinese elegance and modern comforts. Enjoy direct beach access, multiple infinity pools, a world-class spa, and exquisite dining options.</p>
+                        <div class="text-dark-500">{!! nl2br(e($hotel->description)) !!}</div>
                     </div>
 
                     {{-- Amenities --}}
-                    <div class="bg-white rounded-2xl p-8 shadow-soft">
-                        <h2 class="text-2xl font-bold text-dark mb-6">Hotel Amenities</h2>
-                        <div class="grid md:grid-cols-3 gap-4">
-                            @foreach(['Free WiFi', 'Infinity Pool', 'Spa & Wellness', 'Beach Access', 'Restaurant', 'Room Service', 'Fitness Center', 'Concierge', 'Airport Shuttle', 'Kids Club', 'Water Sports', 'Garden'] as $amenity)
-                                <div class="flex items-center gap-3">
-                                    <svg class="w-5 h-5 text-tertiary" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                                    <span class="text-dark-600 text-sm">{{ $amenity }}</span>
-                                </div>
-                            @endforeach
+                    @if(!empty($hotel->amenities) && count($hotel->amenities) > 0)
+                        <div class="bg-white rounded-2xl p-8 shadow-soft">
+                            <h2 class="text-2xl font-bold text-dark mb-6">Hotel Amenities</h2>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                @foreach($hotel->amenities as $amenity)
+                                    <div class="flex items-center gap-3">
+                                        <svg class="w-5 h-5 text-tertiary" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                        <span class="text-dark-600 text-sm">{{ $amenity }}</span>
+                                    </div>
+                                @endforeach
+                            </div>
                         </div>
-                    </div>
+                    @endif
 
                     {{-- Reviews --}}
                     <div class="bg-white rounded-2xl p-8 shadow-soft">
                         <h2 class="text-2xl font-bold text-dark mb-6">Guest Reviews</h2>
                         <div class="space-y-6">
-                            @foreach([
-                                ['name' => 'Sarah J.', 'rating' => 5, 'text' => 'Absolutely stunning resort! The views are breathtaking and the service is impeccable.', 'date' => 'Nov 2025'],
-                                ['name' => 'Michael B.', 'rating' => 5, 'text' => 'Perfect honeymoon destination. The villa was luxurious and the private pool was amazing.', 'date' => 'Oct 2025'],
-                            ] as $review)
-                                <div class="pb-6 border-b border-gray-100 last:border-0 last:pb-0">
-                                    <div class="flex items-center gap-2 mb-2">
-                                        <span class="font-bold text-dark">{{ $review['name'] }}</span>
-                                        <span class="text-xs text-dark-400">{{ $review['date'] }}</span>
+                            @if($hotel->reviews && $hotel->reviews->count() > 0)
+                                @foreach($hotel->reviews as $review)
+                                    <div class="pb-6 border-b border-gray-100 last:border-0 last:pb-0">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="font-bold text-dark">{{ $review->user->name ?? 'Guest' }}</span>
+                                            <span class="text-xs text-dark-400">{{ $review->created_at->format('M Y') }}</span>
+                                        </div>
+                                        <div class="flex items-center gap-1 mb-2">
+                                            @for($i = 0; $i < $review->rating; $i++)
+                                                <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                            @endfor
+                                        </div>
+                                        <p class="text-dark-500 text-sm">{{ $review->comment }}</p>
                                     </div>
-                                    <div class="flex items-center gap-1 mb-2">
-                                        @for($i = 0; $i < $review['rating']; $i++)
-                                            <svg class="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                        @endfor
-                                    </div>
-                                    <p class="text-dark-500 text-sm">{{ $review['text'] }}</p>
-                                </div>
-                            @endforeach
+                                @endforeach
+                            @else
+                                <p class="text-dark-400 text-sm">No reviews yet.</p>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -73,7 +80,7 @@
                     <div class="bg-white rounded-2xl p-6 shadow-soft sticky top-24">
                         <div class="text-center mb-6">
                             <span class="text-sm text-dark-400">Starting from</span>
-                            <div class="text-4xl font-bold text-primary">$350</div>
+                            <div class="text-4xl font-bold text-primary">${{ number_format($hotel->price_from, 0) }}</div>
                             <span class="text-sm text-dark-400">per night</span>
                         </div>
 
@@ -97,7 +104,7 @@
                             </div>
                         </form>
 
-                        <a href="{{ route('booking.index') }}" class="w-full btn-primary mb-3">Book Now</a>
+                        <a href="{{ route('booking.index', ['type' => 'hotel', 'id' => $hotel->id]) }}" class="w-full btn-primary mb-3">Book Now</a>
                         <a href="{{ route('contact') }}" class="w-full btn-outline">Inquire</a>
 
                         <div class="mt-6 space-y-3">

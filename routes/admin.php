@@ -63,9 +63,11 @@ Route::middleware('web')->group(function () {
 
         // Tours
         Route::resource('tours', TourController::class);
+        Route::patch('tours/{tour}/toggle-featured', [TourController::class, 'toggleFeatured'])->name('tours.toggle-featured');
 
         // Packages
         Route::resource('packages', PackageController::class);
+        Route::patch('packages/{package}/toggle-featured', [PackageController::class, 'toggleFeatured'])->name('packages.toggle-featured');
 
         // Hotels
         Route::resource('hotels', HotelController::class);

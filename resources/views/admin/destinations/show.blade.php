@@ -197,10 +197,10 @@
 
             <div class="bg-white rounded-lg shadow p-6">
                 <h2 class="text-lg font-semibold mb-4">Danger Zone</h2>
-                <form method="POST" action="{{ route('admin.destinations.destroy', $destination) }}" onsubmit="return confirm('Are you sure you want to delete this destination? This action cannot be undone.')">
+                <form method="POST" action="{{ route('admin.destinations.destroy', $destination) }}">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg">
+                    <button type="button" onclick="showDeleteModal(this.closest('form'), 'Are you sure you want to delete this destination? This action cannot be undone.')" class="w-full bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg">
                         <i class="fas fa-trash mr-1"></i> Delete Destination
                     </button>
                 </form>

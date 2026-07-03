@@ -38,4 +38,9 @@ class TourCategory extends Model
     {
         return $query->orderBy('sort_order');
     }
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return $this->image ? asset('storage/' . $this->image) : null;
+    }
 }

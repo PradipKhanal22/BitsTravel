@@ -13,12 +13,6 @@
     </nav>
     <h1 class="text-2xl font-bold text-gray-800 mb-6">Hotel Details</h1>
 
-    @if(session('success'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <div class="bg-white rounded-lg shadow-md overflow-hidden">
         <div class="md:flex">
             <div class="md:w-1/2">
@@ -44,7 +38,7 @@
                     <div class="mb-4">
                         <h3 class="font-medium text-gray-700 mb-2">Amenities</h3>
                         <div class="flex flex-wrap gap-2">
-                            @foreach(explode(',', $hotel->amenities) as $amenity)
+                            @foreach(is_array($hotel->amenities) ? $hotel->amenities : explode(',', $hotel->amenities) as $amenity)
                                 <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">{{ trim($amenity) }}</span>
                             @endforeach
                         </div>
@@ -53,10 +47,10 @@
 
                 <div class="flex space-x-3">
                     <a href="{{ route('admin.hotels.edit', $hotel) }}" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded">Edit</a>
-                    <form action="{{ route('admin.hotels.destroy', $hotel) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this hotel?')">
+                    <form action="{{ route('admin.hotels.destroy', $hotel) }}" method="POST">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded">Delete</button>
+                        <button type="button" onclick="showDeleteModal(this.closest('form'), 'Are you sure you want to delete this hotel?')" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded">Delete</button>
                     </form>
                 </div>
             </div>

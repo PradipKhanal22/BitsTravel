@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\City;
 use App\Models\Country;
+use App\Services\UploadService;
 use Illuminate\Http\Request;
 
 class CityController extends Controller
 {
+    public function __construct(protected UploadService $upload) {}
     public function index(Request $request)
     {
         $query = City::with('country');
@@ -45,7 +47,7 @@ class CityController extends Controller
 
         $data = $request->except('image');
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('cities', 'public');
+            $data['image'] = $this->upload->uploadCompressed($request->file('image'), 'cities');
         }
 
         City::create($data);
@@ -72,7 +74,9 @@ class CityController extends Controller
 
         $data = $request->except('image');
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('cities', 'public');
+            $data['image'] = $city->image
+                ? $this->upload->replace($city->image, $request->file('image'), 'cities')
+                : $this->upload->uploadCompressed($request->file('image'), 'cities');
         }
 
         $city->update($data);

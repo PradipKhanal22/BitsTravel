@@ -18,12 +18,6 @@
         </a>
     </div>
 
-    @if(session('error'))
-        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-            {{ session('error') }}
-        </div>
-    @endif
-
     <!-- Category Filter -->
     <div class="bg-white rounded-lg shadow p-4">
         <form method="GET" action="{{ route('admin.faq.index') }}" class="flex items-center space-x-4">
@@ -72,10 +66,10 @@
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-right text-sm">
                             <a href="{{ route('admin.faq.edit', $faq) }}" class="text-primary-600 hover:text-primary-900 mr-3"><i class="fas fa-edit"></i></a>
-                            <form method="POST" action="{{ route('admin.faq.destroy', $faq) }}" class="inline" onsubmit="return confirm('Are you sure?')">
+                            <form method="POST" action="{{ route('admin.faq.destroy', $faq) }}" class="inline">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-red-600 hover:text-red-900"><i class="fas fa-trash"></i></button>
+                                <button type="button" onclick="showDeleteModal(this.closest('form'), 'Are you sure you want to delete this FAQ?')" class="text-red-600 hover:text-red-900"><i class="fas fa-trash"></i></button>
                             </form>
                         </td>
                     </tr>

@@ -18,12 +18,6 @@
         </a>
     </div>
 
-    @if(session('success'))
-        <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <div class="bg-white rounded-lg shadow-sm border border-gray-200">
         <div class="overflow-x-auto">
             <table class="w-full text-left">
@@ -69,11 +63,10 @@
                                 <a href="{{ route('admin.hero-slides.edit', $slide) }}" class="text-yellow-600 hover:text-yellow-800">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <form action="{{ route('admin.hero-slides.destroy', $slide) }}" method="POST" class="inline"
-                                    onsubmit="return confirm('Are you sure you want to delete this slide?')">
+                                <form action="{{ route('admin.hero-slides.destroy', $slide) }}" method="POST" class="inline">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="text-red-600 hover:text-red-800">
+                                    <button type="button" onclick="showDeleteModal(this.closest('form'), 'Are you sure you want to delete this slide?')" class="text-red-600 hover:text-red-800">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </form>

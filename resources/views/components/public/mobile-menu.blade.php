@@ -75,10 +75,10 @@
                 @auth
                     <div class="flex items-center gap-3 mb-4 pb-4 border-b border-gray-100">
                         <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
-                            <span class="text-primary-700 font-semibold">{{ substr(auth()->user()->name, 0, 1) }}</span>
+                            <span class="text-primary-700 font-semibold">{{ auth()->user()->isAdmin ? 'A' : substr(auth()->user()->name, 0, 1) }}</span>
                         </div>
                         <div>
-                            <p class="text-sm font-semibold text-dark">Hi, {{ auth()->user()->name }}</p>
+                            <p class="text-sm font-semibold text-dark">Hi, {{ auth()->user()->isAdmin ? 'Admin' : auth()->user()->name }}</p>
                             <p class="text-xs text-dark-400">{{ auth()->user()->email }}</p>
                         </div>
                     </div>
@@ -87,8 +87,11 @@
                             <i class="fas fa-tachometer-alt mr-2"></i> Admin Panel
                         </a>
                     @endif
-                    <a href="{{ route('profile.edit') }}" class="w-full btn-outline mb-3 text-sm">
+                    <a href="{{ auth()->user()->isAdmin ? route('admin.profile') : route('profile.edit') }}" class="w-full btn-outline mb-3 text-sm">
                         <i class="fas fa-user mr-2"></i> My Profile
+                    </a>
+                    <a href="{{ auth()->user()->isAdmin ? route('admin.password.change') : route('profile.edit') }}" class="w-full btn-outline mb-3 text-sm">
+                        <i class="fas fa-key mr-2"></i> Change Password
                     </a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

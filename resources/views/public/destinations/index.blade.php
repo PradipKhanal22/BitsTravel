@@ -14,24 +14,19 @@
     <section class="section-padding">
         <div class="container-custom">
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                @foreach([
-                    ['title' => 'Bali', 'country' => 'Indonesia', 'tours' => '32 Tours', 'image' => 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80'],
-                    ['title' => 'Swiss Alps', 'country' => 'Switzerland', 'tours' => '18 Tours', 'image' => 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=600&q=80'],
-                    ['title' => 'Santorini', 'country' => 'Greece', 'tours' => '24 Tours', 'image' => 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80'],
-                    ['title' => 'Dubai', 'country' => 'UAE', 'tours' => '28 Tours', 'image' => 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80'],
-                    ['title' => 'Kyoto', 'country' => 'Japan', 'tours' => '21 Tours', 'image' => 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80'],
-                    ['title' => 'Paris', 'country' => 'France', 'tours' => '35 Tours', 'image' => 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80'],
-                    ['title' => 'Maldives', 'country' => 'Maldives', 'tours' => '15 Tours', 'image' => 'https://images.unsplash.com/photo-1514282401047-d79a71a3934d?w=600&q=80'],
-                    ['title' => 'New York', 'country' => 'USA', 'tours' => '42 Tours', 'image' => 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600&q=80'],
-                ] as $dest)
+                @forelse($destinations as $destination)
                     <x-public.destination-card 
-                        :image="$dest['image']"
-                        :title="$dest['title']"
-                        :country="$dest['country']"
-                        :tours="$dest['tours']"
-                        href="#"
+                        :image="$destination->image_url"
+                        :title="$destination->name"
+                        :country="$destination->country?->name ?? 'Unknown'"
+                        :tours="$destination->tours->count() . ' Tours'"
+                        href="{{ route('destinations.show', $destination->slug) }}"
                     />
-                @endforeach
+                @empty
+                    <div class="col-span-full text-center py-12">
+                        <p class="text-dark-500">No destinations available at the moment.</p>
+                    </div>
+                @endforelse
             </div>
         </div>
     </section>

@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
+use App\Services\UploadService;
 use Illuminate\Http\Request;
 
 class SettingController extends Controller
 {
+    public function __construct(protected UploadService $upload) {}
     public function general()
     {
         $settings = Setting::getGroup('general');
@@ -54,11 +56,11 @@ class SettingController extends Controller
         ]);
 
         if ($request->hasFile('company_logo')) {
-            $data['company_logo'] = $request->file('company_logo')->store('settings', 'public');
+            $data['company_logo'] = $this->upload->uploadCompressed($request->file('company_logo'), 'settings');
         }
 
         if ($request->hasFile('company_favicon')) {
-            $data['company_favicon'] = $request->file('company_favicon')->store('settings', 'public');
+            $data['company_favicon'] = $this->upload->uploadCompressed($request->file('company_favicon'), 'settings');
         }
 
         foreach ($data as $key => $value) {

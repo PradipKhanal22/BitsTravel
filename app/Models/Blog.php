@@ -62,4 +62,9 @@ class Blog extends Model
     {
         return Str::limit(strip_tags($this->content), 150);
     }
+
+    public function getFeaturedImageUrlAttribute(): ?string
+    {
+        return $this->featured_image ? asset('storage/' . $this->featured_image) : null;
+    }
 }

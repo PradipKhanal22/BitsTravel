@@ -100,4 +100,9 @@ class Tour extends Model
         if ($this->duration_nights) $parts[] = $this->duration_nights . ' Nights';
         return implode(' / ', $parts) ?: '1 Day';
     }
+
+    public function getFeaturedImageUrlAttribute(): ?string
+    {
+        return $this->featured_image ? asset('storage/' . $this->featured_image) : null;
+    }
 }

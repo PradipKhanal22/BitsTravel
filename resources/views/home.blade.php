@@ -352,41 +352,19 @@
             </x-public.section-title>
 
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                <x-public.destination-card
-                    image="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80"
-                    title="Bali"
-                    country="Indonesia"
-                    tours="32 Tours"
-                    href="#"
-                />
-                <x-public.destination-card
-                    image="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=600&q=80"
-                    title="Swiss Alps"
-                    country="Switzerland"
-                    tours="18 Tours"
-                    href="#"
-                />
-                <x-public.destination-card
-                    image="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80"
-                    title="Santorini"
-                    country="Greece"
-                    tours="24 Tours"
-                    href="#"
-                />
-                <x-public.destination-card
-                    image="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80"
-                    title="Dubai"
-                    country="UAE"
-                    tours="28 Tours"
-                    href="#"
-                />
-                <x-public.destination-card
-                    image="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80"
-                    title="Kyoto"
-                    country="Japan"
-                    tours="21 Tours"
-                    href="#"
-                />
+                @forelse($popular_destinations->take(5) as $destination)
+                    <x-public.destination-card
+                        :image="$destination->image_url ?? ''"
+                        :title="$destination->name"
+                        :country="$destination->country?->name ?? ''"
+                        :tours="($destination->tours_count ?? 0) . ' Tours'"
+                        href="{{ route('destinations.show', $destination->slug) }}"
+                    />
+                @empty
+                    <div class="col-span-full text-center py-12">
+                        <p class="text-dark-400">No destinations available yet.</p>
+                    </div>
+                @endforelse
             </div>
 
             <div class="text-center mt-10">
@@ -523,30 +501,20 @@
             </x-public.section-title>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <x-public.package-card
-                    image="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80"
-                    title="Thailand Getaway"
-                    duration="5 Days / 4 Nights"
-                    price="699"
-                    :includes="['Flights', 'Hotel', 'Tours']"
-                    href="#"
-                />
-                <x-public.package-card
-                    image="https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=600&q=80"
-                    title="Canada Explorer"
-                    duration="7 Days / 6 Nights"
-                    price="999"
-                    :includes="['Flights', 'Hotel', 'Visa']"
-                    href="#"
-                />
-                <x-public.package-card
-                    image="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80"
-                    title="Singapore City Tour"
-                    duration="4 Days / 3 Nights"
-                    price="799"
-                    :includes="['Flights', 'Hotel']"
-                    href="#"
-                />
+                @forelse($featured_packages->take(3) as $package)
+                    <x-public.package-card
+                        :image="$package->image_url"
+                        :title="$package->title"
+                        :duration="$package->duration"
+                        :price="$package->price"
+                        :includes="$package->includes ?? []"
+                        href="{{ route('packages.show', $package->slug) }}"
+                    />
+                @empty
+                    <div class="col-span-full text-center py-12">
+                        <p class="text-dark-400">No packages available yet.</p>
+                    </div>
+                @endforelse
             </div>
         </div>
     </section>
@@ -677,27 +645,19 @@
             </x-public.section-title>
 
             <div class="grid md:grid-cols-3 gap-8">
-                <x-public.testimonial-card
-                    avatar="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80"
-                    name="Sarah Johnson"
-                    location="United States"
-                    :rating="5"
-                    text="The trip to Bali was amazing! Everything was perfectly organized and stress-free."
-                />
-                <x-public.testimonial-card
-                    avatar="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80"
-                    name="Michael Brown"
-                    location="Canada"
-                    :rating="5"
-                    text="Excellent service and great prices. I will definitely book again!"
-                />
-                <x-public.testimonial-card
-                    avatar="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80"
-                    name="Emma Davis"
-                    location="Australia"
-                    :rating="5"
-                    text="Our family trip to Europe was unforgettable. Highly recommended!"
-                />
+                @forelse($testimonials as $testimonial)
+                    <x-public.testimonial-card
+                        :avatar="$testimonial->image_url"
+                        :name="$testimonial->name"
+                        :location="$testimonial->designation"
+                        :rating="$testimonial->rating"
+                        :text="$testimonial->review"
+                    />
+                @empty
+                    <div class="col-span-full text-center py-12">
+                        <p class="text-dark-400">No testimonials available yet.</p>
+                    </div>
+                @endforelse
             </div>
         </div>
     </section>

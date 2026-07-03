@@ -118,10 +118,10 @@
                                 <a href="{{ route('admin.destinations.edit', $destination) }}" class="text-primary-600 hover:text-primary-900" title="Edit">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <form method="POST" action="{{ route('admin.destinations.destroy', $destination) }}" class="inline" onsubmit="return confirm('Are you sure you want to delete this destination?')">
+                                <form method="POST" action="{{ route('admin.destinations.destroy', $destination) }}" class="inline">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="text-red-600 hover:text-red-900" title="Delete">
+                                    <button type="button" onclick="showDeleteModal(this.closest('form'), 'Are you sure you want to delete this destination?')" class="text-red-600 hover:text-red-900" title="Delete">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </form>

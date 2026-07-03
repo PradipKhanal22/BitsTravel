@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\GalleryAlbum;
 use App\Models\GalleryItem;
+use App\Services\UploadService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class GalleryController extends Controller
 {
+    public function __construct(protected UploadService $upload) {}
     public function index(Request $request)
     {
         $query = GalleryAlbum::withCount('items');
@@ -41,15 +43,19 @@ class GalleryController extends Controller
 
         $data = $request->only('title', 'description', 'type');
         if ($request->hasFile('cover_image')) {
-            $data['cover_image'] = $request->file('cover_image')->store('gallery/covers', 'public');
+            $data['cover_image'] = $this->upload->uploadCompressed($request->file('cover_image'), 'gallery/covers');
         }
 
         $album = GalleryAlbum::create($data);
 
         if ($request->hasFile('files')) {
             foreach ($request->file('files') as $file) {
-                $filePath = $file->store('gallery/items', 'public');
                 $fileType = str_starts_with($file->getMimeType(), 'video') ? 'video' : 'image';
+                if ($fileType === 'image') {
+                    $filePath = $this->upload->uploadCompressed($file, 'gallery/items');
+                } else {
+                    $filePath = $file->store('gallery/items', 'public');
+                }
 
                 GalleryItem::create([
                     'album_id' => $album->id,
@@ -85,15 +91,21 @@ class GalleryController extends Controller
 
         $data = $request->only('title', 'description');
         if ($request->hasFile('cover_image')) {
-            $data['cover_image'] = $request->file('cover_image')->store('gallery/covers', 'public');
+            $data['cover_image'] = $album->cover_image
+                ? $this->upload->replace($album->cover_image, $request->file('cover_image'), 'gallery/covers')
+                : $this->upload->uploadCompressed($request->file('cover_image'), 'gallery/covers');
         }
 
         $album->update($data);
 
         if ($request->hasFile('files')) {
             foreach ($request->file('files') as $file) {
-                $filePath = $file->store('gallery/items', 'public');
                 $fileType = str_starts_with($file->getMimeType(), 'video') ? 'video' : 'image';
+                if ($fileType === 'image') {
+                    $filePath = $this->upload->uploadCompressed($file, 'gallery/items');
+                } else {
+                    $filePath = $file->store('gallery/items', 'public');
+                }
 
                 GalleryItem::create([
                     'album_id' => $album->id,

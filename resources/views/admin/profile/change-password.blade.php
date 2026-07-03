@@ -23,12 +23,6 @@
         </div>
     @endif
 
-    @if(session('success'))
-        <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <form action="{{ route('admin.password.update') }}" method="POST"
         class="bg-white rounded-lg shadow-sm border border-gray-200 max-w-lg">
         @csrf

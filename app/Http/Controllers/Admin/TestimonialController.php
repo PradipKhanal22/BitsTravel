@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Testimonial;
 use App\Http\Requests\StoreTestimonialRequest;
+use App\Services\UploadService;
 use Illuminate\Http\Request;
 
 class TestimonialController extends Controller
 {
+    public function __construct(protected UploadService $upload) {}
     public function index(Request $request)
     {
         $query = Testimonial::query();
@@ -36,7 +38,7 @@ class TestimonialController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('testimonials', 'public');
+            $data['image'] = $this->upload->uploadCompressed($request->file('image'), 'testimonials');
         }
 
         Testimonial::create($data);
@@ -55,7 +57,9 @@ class TestimonialController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('testimonials', 'public');
+            $data['image'] = $testimonial->image
+                ? $this->upload->replace($testimonial->image, $request->file('image'), 'testimonials')
+                : $this->upload->uploadCompressed($request->file('image'), 'testimonials');
         }
 
         $testimonial->update($data);

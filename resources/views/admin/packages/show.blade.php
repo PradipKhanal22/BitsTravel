@@ -52,8 +52,8 @@
                     </div>
                     <div>
                         <p class="text-sm text-gray-500">Status</p>
-                        <span class="px-2 py-1 text-xs rounded-full {{ $package->status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' }}">
-                            {{ ucfirst($package->status) }}
+                        <span class="px-2 py-1 text-xs rounded-full {{ $package->status ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' }}">
+                            {{ $package->status ? 'Active' : 'Inactive' }}
                         </span>
                     </div>
                 </div>
@@ -69,7 +69,11 @@
             @if($package->itinerary)
                 <div class="bg-white rounded-lg shadow p-6">
                     <h2 class="text-lg font-semibold mb-4">Itinerary</h2>
-                    <div class="text-gray-600 whitespace-pre-line">{{ $package->itinerary }}</div>
+                    <ul class="space-y-2">
+                        @foreach($package->itinerary as $day)
+                            <li class="text-sm text-gray-600">{{ is_array($day) ? $day['day'] . ': ' . $day['description'] : $day }}</li>
+                        @endforeach
+                    </ul>
                 </div>
             @endif
 
@@ -81,10 +85,8 @@
                             <div>
                                 <h3 class="font-medium text-green-700 mb-2"><i class="fas fa-check-circle mr-2"></i>Includes</h3>
                                 <ul class="space-y-1">
-                                    @foreach(explode("\n", $package->includes) as $item)
-                                        @if(trim($item))
-                                            <li class="text-sm text-gray-600">• {{ trim($item) }}</li>
-                                        @endif
+                                    @foreach($package->includes as $item)
+                                        <li class="text-sm text-gray-600">• {{ $item }}</li>
                                     @endforeach
                                 </ul>
                             </div>
@@ -93,10 +95,8 @@
                             <div>
                                 <h3 class="font-medium text-red-700 mb-2"><i class="fas fa-times-circle mr-2"></i>Excludes</h3>
                                 <ul class="space-y-1">
-                                    @foreach(explode("\n", $package->excludes) as $item)
-                                        @if(trim($item))
-                                            <li class="text-sm text-gray-600">• {{ trim($item) }}</li>
-                                        @endif
+                                    @foreach($package->excludes as $item)
+                                        <li class="text-sm text-gray-600">• {{ $item }}</li>
                                     @endforeach
                                 </ul>
                             </div>

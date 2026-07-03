@@ -7,10 +7,12 @@ use App\Models\Destination;
 use App\Models\Country;
 use App\Models\City;
 use App\Http\Requests\StoreDestinationRequest;
+use App\Services\UploadService;
 use Illuminate\Http\Request;
 
 class DestinationController extends Controller
 {
+    public function __construct(protected UploadService $upload) {}
     public function index(Request $request)
     {
         $query = Destination::with('country');
@@ -45,15 +47,11 @@ class DestinationController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('destinations', 'public');
+            $data['image'] = $this->upload->uploadCompressed($request->file('image'), 'destinations');
         }
 
         if ($request->hasFile('gallery')) {
-            $gallery = [];
-            foreach ($request->file('gallery') as $file) {
-                $gallery[] = $file->store('destinations/gallery', 'public');
-            }
-            $data['gallery'] = $gallery;
+            $data['gallery'] = $this->upload->uploadMultipleCompressed($request->file('gallery'), 'destinations/gallery');
         }
 
         Destination::create($data);
@@ -80,14 +78,14 @@ class DestinationController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('destinations', 'public');
+            $data['image'] = $destination->image
+                ? $this->upload->replace($destination->image, $request->file('image'), 'destinations')
+                : $this->upload->uploadCompressed($request->file('image'), 'destinations');
         }
 
         if ($request->hasFile('gallery')) {
             $gallery = $destination->gallery ?? [];
-            foreach ($request->file('gallery') as $file) {
-                $gallery[] = $file->store('destinations/gallery', 'public');
-            }
+            $gallery = array_merge($gallery, $this->upload->uploadMultipleCompressed($request->file('gallery'), 'destinations/gallery'));
             $data['gallery'] = $gallery;
         }
 

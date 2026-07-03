@@ -6,10 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\Package;
 use App\Models\Destination;
 use App\Http\Requests\StorePackageRequest;
+use App\Services\UploadService;
 use Illuminate\Http\Request;
 
 class PackageController extends Controller
 {
+    public function __construct(protected UploadService $upload) {}
     public function index(Request $request)
     {
         $query = Package::with('destination');
@@ -42,16 +44,18 @@ class PackageController extends Controller
     {
         $data = $request->validated();
 
+        foreach (['itinerary', 'includes', 'excludes'] as $field) {
+            if (!empty($data[$field]) && is_string($data[$field])) {
+                $data[$field] = array_filter(array_map('trim', explode("\n", $data[$field])));
+            }
+        }
+
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('packages', 'public');
+            $data['image'] = $this->upload->uploadCompressed($request->file('image'), 'packages');
         }
 
         if ($request->hasFile('gallery')) {
-            $gallery = [];
-            foreach ($request->file('gallery') as $file) {
-                $gallery[] = $file->store('packages/gallery', 'public');
-            }
-            $data['gallery'] = $gallery;
+            $data['gallery'] = $this->upload->uploadMultipleCompressed($request->file('gallery'), 'packages/gallery');
         }
 
         Package::create($data);
@@ -76,15 +80,21 @@ class PackageController extends Controller
     {
         $data = $request->validated();
 
+        foreach (['itinerary', 'includes', 'excludes'] as $field) {
+            if (!empty($data[$field]) && is_string($data[$field])) {
+                $data[$field] = array_filter(array_map('trim', explode("\n", $data[$field])));
+            }
+        }
+
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('packages', 'public');
+            $data['image'] = $package->image
+                ? $this->upload->replace($package->image, $request->file('image'), 'packages')
+                : $this->upload->uploadCompressed($request->file('image'), 'packages');
         }
 
         if ($request->hasFile('gallery')) {
             $gallery = $package->gallery ?? [];
-            foreach ($request->file('gallery') as $file) {
-                $gallery[] = $file->store('packages/gallery', 'public');
-            }
+            $gallery = array_merge($gallery, $this->upload->uploadMultipleCompressed($request->file('gallery'), 'packages/gallery'));
             $data['gallery'] = $gallery;
         }
 
@@ -99,5 +109,14 @@ class PackageController extends Controller
         $package->delete();
         return redirect()->route('admin.packages.index')
             ->with('success', 'Package deleted successfully.');
+    }
+
+    public function toggleFeatured(Package $package)
+    {
+        $package->update([
+            'featured' => ! $package->featured,
+        ]);
+
+        return back()->with('success', 'Package featured status updated successfully.');
     }
 }

@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\HeroSlide;
+use App\Services\UploadService;
 use Illuminate\Http\Request;
 
 class HeroSlideController extends Controller
 {
+    public function __construct(protected UploadService $upload) {}
     public function index()
     {
         $slides = HeroSlide::orderBy('sort_order')->paginate(15);
@@ -33,7 +35,7 @@ class HeroSlideController extends Controller
 
         $data = $request->except('image');
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('hero-slides', 'public');
+            $data['image'] = $this->upload->uploadCompressed($request->file('image'), 'hero-slides');
         }
 
         HeroSlide::create($data);
@@ -61,7 +63,9 @@ class HeroSlideController extends Controller
 
         $data = $request->except('image');
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('hero-slides', 'public');
+            $data['image'] = $heroSlide->image
+                ? $this->upload->replace($heroSlide->image, $request->file('image'), 'hero-slides')
+                : $this->upload->uploadCompressed($request->file('image'), 'hero-slides');
         }
 
         $heroSlide->update($data);

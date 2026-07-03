@@ -25,12 +25,6 @@
         </div>
     </div>
 
-    @if(session('success'))
-        <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 bg-white rounded-lg shadow-sm border border-gray-200">
             <div class="p-4 border-b border-gray-200">
@@ -62,11 +56,10 @@
                                             class="text-yellow-600 hover:text-yellow-800">
                                             <i class="fas fa-edit text-sm"></i>
                                         </button>
-                                        <form action="{{ route('admin.menus.items.destroy', [$menu, $item]) }}" method="POST" class="inline"
-                                            onsubmit="return confirm('Delete this item?')">
+                                        <form action="{{ route('admin.menus.items.destroy', [$menu, $item]) }}" method="POST" class="inline">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="text-red-600 hover:text-red-800">
+                                            <button type="button" onclick="showDeleteModal(this.closest('form'), 'Are you sure you want to delete this menu item?')" class="text-red-600 hover:text-red-800">
                                                 <i class="fas fa-trash text-sm"></i>
                                             </button>
                                         </form>
@@ -89,11 +82,10 @@
                                                         class="text-yellow-600 hover:text-yellow-800">
                                                         <i class="fas fa-edit text-xs"></i>
                                                     </button>
-                                                    <form action="{{ route('admin.menus.items.destroy', [$menu, $child]) }}" method="POST" class="inline"
-                                                        onsubmit="return confirm('Delete this item?')">
+                                                    <form action="{{ route('admin.menus.items.destroy', [$menu, $child]) }}" method="POST" class="inline">
                                                         @csrf
                                                         @method('DELETE')
-                                                        <button type="submit" class="text-red-600 hover:text-red-800">
+                                                        <button type="button" onclick="showDeleteModal(this.closest('form'), 'Are you sure you want to delete this menu item?')" class="text-red-600 hover:text-red-800">
                                                             <i class="fas fa-trash text-xs"></i>
                                                         </button>
                                                     </form>

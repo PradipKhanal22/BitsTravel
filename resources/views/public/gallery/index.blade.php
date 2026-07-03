@@ -22,24 +22,21 @@
             </div>
 
             <div class="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
-                @foreach([
-                    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80',
-                    'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&q=80',
-                    'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80',
-                    'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80',
-                    'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80',
-                    'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80',
-                    'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80',
-                    'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600&q=80',
-                    'https://images.unsplash.com/photo-1514282401047-d79a71a3934d?w=600&q=80',
-                    'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=600&q=80',
-                    'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80',
-                    'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80',
-                ] as $image)
+                @forelse($albums as $album)
                     <div class="break-inside-avoid overflow-hidden rounded-2xl group cursor-pointer">
-                        <img src="{{ $image }}" alt="Gallery Image" class="w-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        @if($album->cover_image)
+                            <img src="{{ $album->cover_image_url }}" alt="{{ $album->title }}" class="w-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        @endif
+                        <div class="p-3 bg-white">
+                            <h4 class="font-bold text-dark text-sm">{{ $album->title }}</h4>
+                            <p class="text-xs text-dark-400">{{ $album->items_count }} photos</p>
+                        </div>
                     </div>
-                @endforeach
+                @empty
+                    <div class="col-span-full text-center py-12">
+                        <p class="text-dark-500">No gallery albums available yet.</p>
+                    </div>
+                @endforelse
             </div>
         </div>
     </section>

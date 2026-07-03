@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Activity;
 use App\Models\Destination;
+use App\Services\UploadService;
 use Illuminate\Http\Request;
 
 class ActivityController extends Controller
 {
+    public function __construct(protected UploadService $upload) {}
     public function index(Request $request)
     {
         $query = Activity::with('destination');
@@ -49,7 +51,7 @@ class ActivityController extends Controller
 
         $data = $request->except('image');
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('activities', 'public');
+            $data['image'] = $this->upload->uploadCompressed($request->file('image'), 'activities');
         }
 
         Activity::create($data);
@@ -86,7 +88,9 @@ class ActivityController extends Controller
 
         $data = $request->except('image');
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('activities', 'public');
+            $data['image'] = $activity->image
+                ? $this->upload->replace($activity->image, $request->file('image'), 'activities')
+                : $this->upload->uploadCompressed($request->file('image'), 'activities');
         }
 
         $activity->update($data);

@@ -67,11 +67,10 @@
                             <p class="text-xs text-gray-500 mt-1 truncate">{{ $item->caption }}</p>
                         @endif
                         <form method="POST" action="{{ route('admin.gallery.items.destroy', [$album, $item]) }}"
-                            class="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity"
-                            onsubmit="return confirm('Delete this item?')">
+                            class="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white rounded-full w-7 h-7 flex items-center justify-center text-xs shadow">
+                            <button type="button" onclick="showDeleteModal(this.closest('form'), 'Are you sure you want to delete this item?')" class="bg-red-600 hover:bg-red-700 text-white rounded-full w-7 h-7 flex items-center justify-center text-xs shadow">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </form>

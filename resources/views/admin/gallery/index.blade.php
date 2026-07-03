@@ -18,12 +18,6 @@
         </a>
     </div>
 
-    @if(session('error'))
-        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-            {{ session('error') }}
-        </div>
-    @endif
-
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse($albums as $album)
             <div class="bg-white rounded-lg shadow overflow-hidden">
@@ -52,10 +46,10 @@
                         <a href="{{ route('admin.gallery.edit', $album) }}" class="flex-1 text-center bg-primary-100 hover:bg-primary-200 text-primary-700 px-3 py-2 rounded-lg text-sm">
                             <i class="fas fa-edit mr-1"></i> Edit
                         </a>
-                        <form method="POST" action="{{ route('admin.gallery.destroy', $album) }}" onsubmit="return confirm('Are you sure?')">
+                        <form method="POST" action="{{ route('admin.gallery.destroy', $album) }}">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="bg-red-100 hover:bg-red-200 text-red-700 px-3 py-2 rounded-lg text-sm">
+                            <button type="button" onclick="showDeleteModal(this.closest('form'), 'Are you sure you want to delete this album?')" class="bg-red-100 hover:bg-red-200 text-red-700 px-3 py-2 rounded-lg text-sm">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </form>

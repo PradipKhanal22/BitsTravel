@@ -18,12 +18,6 @@
         </a>
     </div>
 
-    @if(session('success'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <!-- Filter -->
     <div class="bg-white rounded-lg shadow p-6">
         <form action="{{ route('admin.testimonials.index') }}" method="GET" class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -82,10 +76,10 @@
                         <a href="{{ route('admin.testimonials.edit', $testimonial) }}" class="text-primary-600 hover:text-primary-900 text-sm">
                             <i class="fas fa-edit"></i> Edit
                         </a>
-                        <form action="{{ route('admin.testimonials.destroy', $testimonial) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure?')">
+                        <form action="{{ route('admin.testimonials.destroy', $testimonial) }}" method="POST" class="inline">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="text-red-600 hover:text-red-900 text-sm">
+                            <button type="button" onclick="showDeleteModal(this.closest('form'), 'Are you sure you want to delete this testimonial?')" class="text-red-600 hover:text-red-900 text-sm">
                                 <i class="fas fa-trash"></i> Delete
                             </button>
                         </form>

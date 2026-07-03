@@ -33,4 +33,9 @@ class GalleryAlbum extends Model
     {
         return $query->where('status', true);
     }
+
+    public function getCoverImageUrlAttribute(): ?string
+    {
+        return $this->cover_image ? asset('storage/' . $this->cover_image) : null;
+    }
 }

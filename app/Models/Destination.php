@@ -74,6 +74,11 @@ class Destination extends Model
         return $query->where('featured', true);
     }
 
+    public function getImageUrlAttribute(): ?string
+    {
+        return $this->image ? asset('storage/' . $this->image) : null;
+    }
+
     public function getFormattedPriceAttribute()
     {
         return '$' . number_format($this->price, 2);

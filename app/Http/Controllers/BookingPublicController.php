@@ -19,9 +19,26 @@ class BookingPublicController extends Controller
         private BookingService $bookingService
     ) {}
 
-    public function index()
+    public function index(Request $request)
     {
-        return view('public.booking.index');
+        $bookable = null;
+        $type = $request->type;
+        $id = $request->id;
+
+        if ($type && $id) {
+            $bookable = match ($type) {
+                'tour' => Tour::active()->with('destination')->find($id),
+                'package' => Package::active()->with('destination')->find($id),
+                'hotel' => Hotel::active()->with('destination')->find($id),
+                'flight' => Flight::active()->find($id),
+                'activity' => Activity::active()->with('destination')->find($id),
+                default => null,
+            };
+        }
+
+        $user = auth()->user();
+
+        return view('public.booking.index', compact('bookable', 'type', 'user'));
     }
 
     public function checkout(Request $request)

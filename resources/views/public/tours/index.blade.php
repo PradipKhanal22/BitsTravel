@@ -62,25 +62,20 @@
 
             {{-- Tours Grid --}}
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                @foreach([
-                    ['title' => 'Bali Paradise Escape', 'location' => 'Bali, Indonesia', 'price' => '599', 'duration' => '6 Days', 'image' => 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80', 'rating' => '4.9', 'reviews' => '156'],
-                    ['title' => 'Santorini Romance', 'location' => 'Santorini, Greece', 'price' => '899', 'duration' => '7 Days', 'image' => 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80', 'rating' => '4.8', 'reviews' => '98'],
-                    ['title' => 'Swiss Alps Adventure', 'location' => 'Switzerland', 'price' => '1299', 'duration' => '10 Days', 'image' => 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=600&q=80', 'rating' => '4.9', 'reviews' => '203'],
-                    ['title' => 'Dubai Luxury Experience', 'location' => 'Dubai, UAE', 'price' => '799', 'duration' => '5 Days', 'image' => 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80', 'rating' => '4.7', 'reviews' => '176'],
-                    ['title' => 'Kyoto Cultural Journey', 'location' => 'Kyoto, Japan', 'price' => '1099', 'duration' => '8 Days', 'image' => 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80', 'rating' => '4.9', 'reviews' => '142'],
-                    ['title' => 'Maldives Beach Paradise', 'location' => 'Maldives', 'price' => '1499', 'duration' => '7 Days', 'image' => 'https://images.unsplash.com/photo-1514282401047-d79a71a3934d?w=600&q=80', 'rating' => '5.0', 'reviews' => '89'],
-                ] as $tour)
+                @forelse($tours as $tour)
                     <x-public.tour-card 
-                        :image="$tour['image']"
-                        :title="$tour['title']"
-                        :location="$tour['location']"
-                        :price="$tour['price']"
-                        :duration="$tour['duration']"
-                        :rating="$tour['rating']"
-                        :reviews="$tour['reviews']"
-                        href="#"
+                        :image="$tour->featured_image_url"
+                        :title="$tour->title"
+                        :location="$tour->destination?->name ?? 'Unknown'"
+                        :price="$tour->price"
+                        :duration="$tour->duration"
+                        href="{{ route('tours.show', $tour->slug) }}"
                     />
-                @endforeach
+                @empty
+                    <div class="col-span-full text-center py-12">
+                        <p class="text-dark-500">No tours available at the moment.</p>
+                    </div>
+                @endforelse
             </div>
 
             <div class="mt-12">

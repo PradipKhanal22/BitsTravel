@@ -6,10 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\Hotel;
 use App\Models\Destination;
 use App\Http\Requests\StoreHotelRequest;
+use App\Services\UploadService;
 use Illuminate\Http\Request;
 
 class HotelController extends Controller
 {
+    public function __construct(protected UploadService $upload) {}
     public function index(Request $request)
     {
         $query = Hotel::with('destination');
@@ -43,15 +45,11 @@ class HotelController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('featured_image')) {
-            $data['featured_image'] = $request->file('featured_image')->store('hotels', 'public');
+            $data['featured_image'] = $this->upload->uploadCompressed($request->file('featured_image'), 'hotels');
         }
 
         if ($request->hasFile('gallery')) {
-            $gallery = [];
-            foreach ($request->file('gallery') as $file) {
-                $gallery[] = $file->store('hotels/gallery', 'public');
-            }
-            $data['gallery'] = $gallery;
+            $data['gallery'] = $this->upload->uploadMultipleCompressed($request->file('gallery'), 'hotels/gallery');
         }
 
         Hotel::create($data);
@@ -77,14 +75,14 @@ class HotelController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('featured_image')) {
-            $data['featured_image'] = $request->file('featured_image')->store('hotels', 'public');
+            $data['featured_image'] = $hotel->featured_image
+                ? $this->upload->replace($hotel->featured_image, $request->file('featured_image'), 'hotels')
+                : $this->upload->uploadCompressed($request->file('featured_image'), 'hotels');
         }
 
         if ($request->hasFile('gallery')) {
             $gallery = $hotel->gallery ?? [];
-            foreach ($request->file('gallery') as $file) {
-                $gallery[] = $file->store('hotels/gallery', 'public');
-            }
+            $gallery = array_merge($gallery, $this->upload->uploadMultipleCompressed($request->file('gallery'), 'hotels/gallery'));
             $data['gallery'] = $gallery;
         }
 

@@ -15,12 +15,6 @@
         <h1 class="text-2xl font-bold text-gray-800">User Details</h1>
     </div>
 
-    @if(session('success'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <!-- User Info -->
     <div class="bg-white rounded-lg shadow p-6">
         <div class="flex items-start space-x-6">

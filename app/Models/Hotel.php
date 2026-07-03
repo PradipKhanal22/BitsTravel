@@ -46,6 +46,11 @@ class Hotel extends Model
         return $this->morphMany(Booking::class, 'bookable');
     }
 
+    public function reviews()
+    {
+        return $this->morphMany(Review::class, 'reviewable');
+    }
+
     public function wishlists()
     {
         return $this->morphMany(Wishlist::class, 'wishlistable');

@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\UploadService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class AdminAuthController extends Controller
 {
+    public function __construct(protected UploadService $upload) {}
     public function showLogin()
     {
         return view('admin.auth.login');
@@ -68,7 +70,9 @@ class AdminAuthController extends Controller
         $data = $request->only('name', 'email', 'phone');
 
         if ($request->hasFile('avatar')) {
-            $data['avatar'] = $request->file('avatar')->store('avatars', 'public');
+            $data['avatar'] = $user->avatar
+                ? $this->upload->replace($user->avatar, $request->file('avatar'), 'avatars')
+                : $this->upload->uploadCompressed($request->file('avatar'), 'avatars');
         }
 
         $user->update($data);

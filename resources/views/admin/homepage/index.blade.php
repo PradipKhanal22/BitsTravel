@@ -25,12 +25,6 @@
         </div>
     @endif
 
-    @if(session('success'))
-        <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <form action="{{ route('admin.homepage.update') }}" method="POST" class="space-y-6">
         @csrf
         @method('PUT')

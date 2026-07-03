@@ -7,10 +7,12 @@ use App\Models\Tour;
 use App\Models\TourCategory;
 use App\Models\Destination;
 use App\Http\Requests\StoreTourRequest;
+use App\Services\UploadService;
 use Illuminate\Http\Request;
 
 class TourController extends Controller
 {
+    public function __construct(protected UploadService $upload) {}
     public function index(Request $request)
     {
         $query = Tour::with(['category', 'destination']);
@@ -49,16 +51,18 @@ class TourController extends Controller
     {
         $data = $request->validated();
 
+        foreach (['itinerary', 'includes', 'excludes'] as $field) {
+            if (!empty($data[$field]) && is_string($data[$field])) {
+                $data[$field] = array_filter(array_map('trim', explode("\n", $data[$field])));
+            }
+        }
+
         if ($request->hasFile('featured_image')) {
-            $data['featured_image'] = $request->file('featured_image')->store('tours', 'public');
+            $data['featured_image'] = $this->upload->uploadCompressed($request->file('featured_image'), 'tours');
         }
 
         if ($request->hasFile('gallery')) {
-            $gallery = [];
-            foreach ($request->file('gallery') as $file) {
-                $gallery[] = $file->store('tours/gallery', 'public');
-            }
-            $data['gallery'] = $gallery;
+            $data['gallery'] = $this->upload->uploadMultipleCompressed($request->file('gallery'), 'tours/gallery');
         }
 
         Tour::create($data);
@@ -84,15 +88,21 @@ class TourController extends Controller
     {
         $data = $request->validated();
 
+        foreach (['itinerary', 'includes', 'excludes'] as $field) {
+            if (!empty($data[$field]) && is_string($data[$field])) {
+                $data[$field] = array_filter(array_map('trim', explode("\n", $data[$field])));
+            }
+        }
+
         if ($request->hasFile('featured_image')) {
-            $data['featured_image'] = $request->file('featured_image')->store('tours', 'public');
+            $data['featured_image'] = $tour->featured_image
+                ? $this->upload->replace($tour->featured_image, $request->file('featured_image'), 'tours')
+                : $this->upload->uploadCompressed($request->file('featured_image'), 'tours');
         }
 
         if ($request->hasFile('gallery')) {
             $gallery = $tour->gallery ?? [];
-            foreach ($request->file('gallery') as $file) {
-                $gallery[] = $file->store('tours/gallery', 'public');
-            }
+            $gallery = array_merge($gallery, $this->upload->uploadMultipleCompressed($request->file('gallery'), 'tours/gallery'));
             $data['gallery'] = $gallery;
         }
 
@@ -107,5 +117,14 @@ class TourController extends Controller
         $tour->delete();
         return redirect()->route('admin.tours.index')
             ->with('success', 'Tour deleted successfully.');
+    }
+
+    public function toggleFeatured(Tour $tour)
+    {
+        $tour->update([
+            'featured' => ! $tour->featured,
+        ]);
+
+        return back()->with('success', 'Tour featured status updated successfully.');
     }
 }

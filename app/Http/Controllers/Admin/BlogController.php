@@ -7,10 +7,12 @@ use App\Models\Blog;
 use App\Models\BlogCategory;
 use App\Models\User;
 use App\Http\Requests\StoreBlogRequest;
+use App\Services\UploadService;
 use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
+    public function __construct(protected UploadService $upload) {}
     public function index(Request $request)
     {
         $query = Blog::with(['category', 'author']);
@@ -42,7 +44,7 @@ class BlogController extends Controller
         $data['author_id'] = auth()->id();
 
         if ($request->hasFile('featured_image')) {
-            $data['featured_image'] = $request->file('featured_image')->store('blogs', 'public');
+            $data['featured_image'] = $this->upload->uploadCompressed($request->file('featured_image'), 'blogs');
         }
 
         Blog::create($data);
@@ -69,7 +71,9 @@ class BlogController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('featured_image')) {
-            $data['featured_image'] = $request->file('featured_image')->store('blogs', 'public');
+            $data['featured_image'] = $blog->featured_image
+                ? $this->upload->replace($blog->featured_image, $request->file('featured_image'), 'blogs')
+                : $this->upload->uploadCompressed($request->file('featured_image'), 'blogs');
         }
 
         $blog->update($data);

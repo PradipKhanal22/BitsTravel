@@ -90,7 +90,7 @@
 
                 <div class="bg-white rounded-lg shadow p-6">
                     <h2 class="text-lg font-semibold mb-4">Itinerary</h2>
-                    <textarea name="itinerary" rows="8" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary-500 focus:border-primary-500">{{ old('itinerary', $package->itinerary) }}</textarea>
+                    <textarea name="itinerary" rows="8" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary-500 focus:border-primary-500">{{ old('itinerary', is_array($package->itinerary) ? implode("\n", $package->itinerary) : $package->itinerary) }}</textarea>
                 </div>
 
                 <div class="bg-white rounded-lg shadow p-6">
@@ -98,11 +98,11 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Includes</label>
-                            <textarea name="includes" rows="6" placeholder="One item per line" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary-500 focus:border-primary-500">{{ old('includes', $package->includes) }}</textarea>
+                            <textarea name="includes" rows="6" placeholder="One item per line" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary-500 focus:border-primary-500">{{ old('includes', is_array($package->includes) ? implode("\n", $package->includes) : $package->includes) }}</textarea>
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Excludes</label>
-                            <textarea name="excludes" rows="6" placeholder="One item per line" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary-500 focus:border-primary-500">{{ old('excludes', $package->excludes) }}</textarea>
+                            <textarea name="excludes" rows="6" placeholder="One item per line" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary-500 focus:border-primary-500">{{ old('excludes', is_array($package->excludes) ? implode("\n", $package->excludes) : $package->excludes) }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -135,9 +135,8 @@
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
                             <select name="status" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
-                                <option value="active" {{ old('status', $package->status) == 'active' ? 'selected' : '' }}>Active</option>
-                                <option value="inactive" {{ old('status', $package->status) == 'inactive' ? 'selected' : '' }}>Inactive</option>
-                                <option value="draft" {{ old('status', $package->status) == 'draft' ? 'selected' : '' }}>Draft</option>
+                                <option value="1" {{ old('status', $package->status ? '1' : '0') == '1' ? 'selected' : '' }}>Active</option>
+                                <option value="0" {{ old('status', $package->status ? '1' : '0') == '0' ? 'selected' : '' }}>Inactive</option>
                             </select>
                         </div>
                         <div class="flex items-center">

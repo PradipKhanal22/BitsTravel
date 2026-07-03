@@ -81,4 +81,9 @@ class Package extends Model
         if ($this->duration_nights) $parts[] = $this->duration_nights . ' Nights';
         return implode(' / ', $parts) ?: '1 Day';
     }
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return $this->image ? asset('storage/' . $this->image) : null;
+    }
 }

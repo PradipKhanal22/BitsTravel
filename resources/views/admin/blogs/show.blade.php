@@ -25,12 +25,6 @@
         </div>
     </div>
 
-    @if(session('success'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Main Content -->
         <div class="lg:col-span-2 space-y-6">
@@ -111,10 +105,10 @@
             </div>
 
             <div class="bg-white rounded-lg shadow p-6">
-                <form action="{{ route('admin.blogs.destroy', $blog) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this blog?')">
+                <form action="{{ route('admin.blogs.destroy', $blog) }}" method="POST">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="w-full bg-red-600 text-white px-4 py-2 rounded-md text-sm hover:bg-red-700">
+                    <button type="button" onclick="showDeleteModal(this.closest('form'), 'Are you sure you want to delete this blog?')" class="w-full bg-red-600 text-white px-4 py-2 rounded-md text-sm hover:bg-red-700">
                         <i class="fas fa-trash mr-1"></i> Delete Blog
                     </button>
                 </form>

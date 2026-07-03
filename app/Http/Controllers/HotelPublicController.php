@@ -34,7 +34,7 @@ class HotelPublicController extends Controller
     {
         $hotel = Hotel::active()
             ->where('slug', $slug)
-            ->with(['destination.country'])
+            ->with(['destination.country', 'reviews.user'])
             ->firstOrFail();
 
         return view('public.hotels.show', compact('hotel'));

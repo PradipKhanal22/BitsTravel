@@ -31,4 +31,9 @@ class Testimonial extends Model
     {
         return range(1, $this->rating);
     }
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return $this->image ? asset('storage/' . $this->image) : null;
+    }
 }

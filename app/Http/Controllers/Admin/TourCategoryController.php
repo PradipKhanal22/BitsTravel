@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\TourCategory;
+use App\Services\UploadService;
 use Illuminate\Http\Request;
 
 class TourCategoryController extends Controller
 {
+    public function __construct(protected UploadService $upload) {}
     public function index()
     {
         $categories = TourCategory::withCount('tours')->latest()->paginate(15);
@@ -32,7 +34,7 @@ class TourCategoryController extends Controller
 
         $data = $request->except('image');
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('categories', 'public');
+            $data['image'] = $this->upload->uploadCompressed($request->file('image'), 'tourcategories');
         }
 
         TourCategory::create($data);
@@ -59,7 +61,9 @@ class TourCategoryController extends Controller
 
         $data = $request->except('image');
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('categories', 'public');
+            $data['image'] = $category->image
+                ? $this->upload->replace($category->image, $request->file('image'), 'tourcategories')
+                : $this->upload->uploadCompressed($request->file('image'), 'tourcategories');
         }
 
         $category->update($data);

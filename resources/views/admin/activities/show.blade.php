@@ -13,12 +13,6 @@
     </nav>
     <h1 class="text-2xl font-bold text-gray-800 mb-6">Activity Details</h1>
 
-    @if(session('success'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <div class="bg-white rounded-lg shadow-md overflow-hidden">
         <div class="md:flex">
             <div class="md:w-1/3">
@@ -44,10 +38,10 @@
 
                 <div class="flex space-x-3">
                     <a href="{{ route('admin.activities.edit', $activity) }}" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded">Edit</a>
-                    <form action="{{ route('admin.activities.destroy', $activity) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this activity?')">
+                    <form action="{{ route('admin.activities.destroy', $activity) }}" method="POST">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded">Delete</button>
+                        <button type="button" onclick="showDeleteModal(this.closest('form'), 'Are you sure you want to delete this activity?')" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded">Delete</button>
                     </form>
                 </div>
             </div>

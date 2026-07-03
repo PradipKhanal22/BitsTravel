@@ -57,4 +57,9 @@ class Activity extends Model
     {
         return $this->sale_price ?? $this->price;
     }
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return $this->image ? asset('storage/' . $this->image) : null;
+    }
 }

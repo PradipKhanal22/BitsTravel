@@ -18,12 +18,6 @@
         </a>
     </div>
 
-    @if(session('success'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <div class="bg-white rounded-lg shadow overflow-hidden">
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-gray-200">
@@ -61,10 +55,10 @@
                                 <a href="{{ route('admin.blog-categories.edit', $category) }}" class="text-primary-600 hover:text-primary-900">
                                     <i class="fas fa-edit"></i> Edit
                                 </a>
-                                <form action="{{ route('admin.blog-categories.destroy', $category) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure?')">
+                                <form action="{{ route('admin.blog-categories.destroy', $category) }}" method="POST" class="inline">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="text-red-600 hover:text-red-900">
+                                    <button type="button" onclick="showDeleteModal(this.closest('form'), 'Are you sure you want to delete this blog category?')" class="text-red-600 hover:text-red-900">
                                         <i class="fas fa-trash"></i> Delete
                                     </button>
                                 </form>
